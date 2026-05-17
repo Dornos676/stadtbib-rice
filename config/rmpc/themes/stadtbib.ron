@@ -1,0 +1,101 @@
+(
+    default_album_art_path: None,
+    show_song_table_header: true,
+    draw_borders: true,
+    browser_column_widths: [20, 38, 42],
+    background_color: None,
+    header_background_color: Some(Rgb(17, 29, 48)),
+    modal_background_color: Some(Rgb(15, 29, 53)),
+    modal_backdrop: false,
+
+    borders_style: (
+        fg: Some(Rgb(42, 63, 88)),
+    ),
+    highlight_border_style: (
+        fg: Some(Rgb(0, 212, 232)),
+    ),
+
+    tab_bar: (
+        enabled: true,
+        active_style: (
+            fg: Some(Rgb(10, 22, 40)),
+            bg: Some(Rgb(0, 212, 232)),
+            modifiers: Some("Bold"),
+        ),
+        inactive_style: (
+            fg: Some(Rgb(154, 181, 204)),
+            bg: None,
+        ),
+    ),
+
+    highlighted_item_style: (
+        fg: Some(Rgb(0, 212, 232)),
+        bg: Some(Rgb(22, 34, 56)),
+        modifiers: Some("Bold"),
+    ),
+    current_item_style: (
+        fg: Some(Rgb(10, 22, 40)),
+        bg: Some(Rgb(0, 212, 232)),
+        modifiers: Some("Bold"),
+    ),
+
+    symbols: (
+        song: " ",
+        dir: " ",
+        marker: " ",
+        ellipsis: "…",
+    ),
+
+    progress_bar: (
+        symbols: ["─", "●", "─"],
+        track_style:   (fg: Some(Rgb(42, 63, 88))),
+        elapsed_style: (fg: Some(Rgb(0, 212, 232))),
+        thumb_style:   (fg: Some(Rgb(38, 198, 218)), modifiers: Some("Bold")),
+    ),
+
+    scrollbar: (
+        symbols: ["▲", "█", "▼", "│"],
+        track_style: (fg: Some(Rgb(42, 63, 88))),
+        ends_style:  (fg: Some(Rgb(61, 85, 112))),
+        thumb_style: (fg: Some(Rgb(0, 212, 232))),
+    ),
+
+    song_table_format: [
+        (
+            prop: (
+                kind: Property(Artist),
+                default: Some((kind: Text("Unknown Artist"))),
+            ),
+            width_percent: 20,
+            label: "Artist",
+            alignment: Left,
+        ),
+        (
+            prop: (
+                kind: Property(Title),
+                default: Some((kind: Text("Unknown Title"))),
+            ),
+            width_percent: 37,
+            label: "Title",
+            alignment: Left,
+        ),
+        (
+            prop: (
+                kind: Property(Album),
+                default: Some((kind: Text("Unknown Album"))),
+            ),
+            width_percent: 28,
+            label: "Album",
+            alignment: Left,
+        ),
+        (
+            prop: (
+                kind: Property(Duration),
+                default: Some((kind: Text("0:00"))),
+            ),
+            width_percent: 15,
+            label: "Length",
+            alignment: Right,
+        ),
+    ],
+)

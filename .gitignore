@@ -1,0 +1,4 @@
+assets/wallpaper.jpg
+*.bak
+*.bak_*
+.DS_Store

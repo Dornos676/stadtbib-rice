@@ -1,0 +1,35 @@
+[ui]
+fullscreen = false
+width      = 620
+height     = 480
+halign     = "center"
+valign     = "center"
+
+[search]
+placeholder = "Search..."
+delay_ms    = 0
+
+[list]
+max_entries  = 12
+show_sub     = true
+
+[applications]
+enabled      = true
+show_generic = false
+
+[runner]
+enabled = true
+
+[commands]
+enabled = true
+
+[clipboard]
+enabled    = true
+image_height = 100
+max_entries  = 20
+
+[ssh]
+enabled = false
+
+[websearch]
+enabled = false

@@ -1,0 +1,200 @@
+/* Stadtbib Waybar Theme */
+
+@define-color bg      #0a1628;
+@define-color bg_alt  #111d30;
+@define-color surface #162238;
+@define-color overlay #1e2f46;
+@define-color muted   #2a3f58;
+@define-color subtle  #3d5570;
+@define-color text    #d4eaf7;
+@define-color subtext #9ab5cc;
+@define-color cyan    #00d4e8;
+@define-color teal    #26c6da;
+@define-color blue    #5bc8f5;
+@define-color green   #57d389;
+@define-color yellow  #f0c070;
+@define-color red     #f27360;
+@define-color purple  #a78bfa;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", "Inter", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    transition: all 150ms ease;
+}
+
+window#waybar {
+    background: alpha(@bg, 0.88);
+    border: 1px solid alpha(@cyan, 0.18);
+    border-radius: 12px;
+    color: @text;
+}
+
+/* ── Workspaces ──────────────────────────────────────────────────────────── */
+
+#workspaces {
+    margin: 4px 6px;
+}
+
+#workspaces button {
+    color: @subtext;
+    background: transparent;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#workspaces button:hover {
+    background: @overlay;
+    color: @text;
+}
+
+#workspaces button.active {
+    background: alpha(@cyan, 0.18);
+    color: @cyan;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    background: alpha(@red, 0.2);
+    color: @red;
+}
+
+#workspaces button.special {
+    background: alpha(@purple, 0.18);
+    color: @purple;
+}
+
+/* ── Window title ────────────────────────────────────────────────────────── */
+
+#window {
+    color: @subtext;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+/* ── Clock ───────────────────────────────────────────────────────────────── */
+
+#clock {
+    color: @cyan;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 0 14px;
+    letter-spacing: 0.5px;
+}
+
+/* ── MPD ─────────────────────────────────────────────────────────────────── */
+
+#mpd {
+    color: @teal;
+    padding: 0 12px;
+    font-size: 12px;
+}
+
+#mpd.disconnected,
+#mpd.stopped {
+    color: @subtle;
+}
+
+#mpd.paused {
+    color: @subtext;
+}
+
+/* ── Network ─────────────────────────────────────────────────────────────── */
+
+#network {
+    color: @blue;
+    padding: 0 10px;
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+/* ── Audio ───────────────────────────────────────────────────────────────── */
+
+#pulseaudio {
+    color: @purple;
+    padding: 0 10px;
+}
+
+#pulseaudio.muted {
+    color: @subtle;
+}
+
+/* ── Battery ─────────────────────────────────────────────────────────────── */
+
+#battery {
+    color: @green;
+    padding: 0 10px;
+}
+
+#battery.warning {
+    color: @yellow;
+}
+
+#battery.critical {
+    color: @red;
+    animation-name: blink;
+    animation-duration: 1s;
+    animation-timing-function: steps(1);
+    animation-iteration-count: infinite;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @green;
+}
+
+/* ── Tray ────────────────────────────────────────────────────────────────── */
+
+#tray {
+    padding: 0 8px;
+}
+
+#tray > .passive { -gtk-icon-effect: dim; }
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+    background: alpha(@red, 0.2);
+    border-radius: 6px;
+}
+
+/* ── Power button ────────────────────────────────────────────────────────── */
+
+#custom-power {
+    color: @red;
+    padding: 0 14px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+#custom-power:hover {
+    background: alpha(@red, 0.18);
+    border-radius: 8px;
+    color: @red;
+}
+
+/* ── Tooltip ─────────────────────────────────────────────────────────────── */
+
+tooltip {
+    background: @bg_alt;
+    border: 1px solid alpha(@cyan, 0.25);
+    border-radius: 10px;
+    color: @text;
+    padding: 6px 10px;
+}
+
+tooltip label {
+    color: @text;
+}
+
+/* ── Blink animation ─────────────────────────────────────────────────────── */
+
+@keyframes blink {
+    to { color: transparent; }
+}
