@@ -103,8 +103,8 @@ install_packages() {
         # Fonts
         ttf-jetbrains-mono-nerd ttf-nerd-fonts-symbols
         noto-fonts noto-fonts-emoji noto-fonts-cjk
-        # Audio
-        pipewire pipewire-pulse wireplumber pavucontrol
+        # Audio (filled in by choose_audio)
+        pavucontrol
         # Music
         mpd mpc
         # Network
@@ -153,6 +153,18 @@ install_packages() {
     yay -S --needed --noconfirm "${AUR_PKGS[@]}" \
         && ok "AUR packages installed" \
         || { warn "Some AUR packages failed — continuing anyway"; }
+
+    # Install chosen audio stack
+    step "Installing audio stack (${AUDIO_CHOICE})"
+    if [[ "$AUDIO_CHOICE" == "pipewire" ]]; then
+        sudo pacman -S --needed --noconfirm pipewire pipewire-pulse wireplumber
+        systemctl --user enable --now pipewire pipewire-pulse wireplumber 2>/dev/null || true
+        ok "PipeWire installed"
+    else
+        sudo pacman -S --needed --noconfirm pulseaudio pulseaudio-alsa pulseaudio-bluetooth
+        systemctl --user enable --now pulseaudio 2>/dev/null || true
+        ok "PulseAudio installed"
+    fi
 }
 
 # ── NVIDIA driver ──────────────────────────────────────────────────────────────
@@ -287,11 +299,7 @@ enable_services() {
     sudo systemctl enable --now NetworkManager
     sudo systemctl enable sddm
 
-    systemctl --user enable --now pipewire.service 2>/dev/null || true
-    systemctl --user enable --now pipewire-pulse.service 2>/dev/null || true
-    systemctl --user enable --now wireplumber.service 2>/dev/null || true
-
-    ok "NetworkManager, SDDM, PipeWire enabled"
+    ok "NetworkManager, SDDM enabled"
 }
 
 # ── XDG dirs ──────────────────────────────────────────────────────────────────
@@ -385,6 +393,24 @@ print_summary() {
     echo
 }
 
+# ── Audio selection ────────────────────────────────────────────────────────────
+choose_audio() {
+    echo
+    echo -e "${C}▸${W} Audio server${N}"
+    echo -e "  ${C}1${N}) PipeWire  ${D}(recommended — modern, low-latency, PulseAudio-compatible)${N}"
+    echo -e "  ${C}2${N}) PulseAudio ${D}(legacy, widely supported)${N}"
+    echo
+    while true; do
+        read -rp "  Pick [1/2] (default: 1): " audio_pick
+        audio_pick="${audio_pick:-1}"
+        case "$audio_pick" in
+            1) AUDIO_CHOICE="pipewire";  info "Using PipeWire"; break ;;
+            2) AUDIO_CHOICE="pulseaudio"; info "Using PulseAudio"; break ;;
+            *) echo "  Please enter 1 or 2" ;;
+        esac
+    done
+}
+
 # ── Main ───────────────────────────────────────────────────────────────────────
 main() {
     clear
@@ -394,12 +420,15 @@ main() {
     echo -e "  • Install Hyprland, Waybar, Kitty, Walker, Obsidian"
     echo -e "  • Install MPD + rmpc, LazyVim, Nautilus, dunst"
     echo -e "  • Deploy all Stadtbib theme configs"
-    echo -e "  • Enable SDDM, NetworkManager, PipeWire, MPD"
+    echo -e "  • Enable SDDM, NetworkManager, audio stack, MPD"
+    echo -e "  • Auto-detect NVIDIA GPU and install drivers if needed"
     echo
     echo -e "${Y}Existing configs in ~/.config/ will be backed up.${N}"
     echo
     read -rp "Continue? [y/N] " answer
     [[ "${answer,,}" != "y" ]] && { echo "Aborted."; exit 0; }
+
+    choose_audio
 
     check_requirements
     install_yay
