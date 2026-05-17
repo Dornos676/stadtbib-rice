@@ -155,6 +155,41 @@ install_packages() {
         || { warn "Some AUR packages failed — continuing anyway"; }
 }
 
+# ── NVIDIA driver ──────────────────────────────────────────────────────────────
+setup_nvidia() {
+    step "NVIDIA GPU detected — installing drivers"
+
+    sudo pacman -S --needed --noconfirm \
+        nvidia-dkms nvidia-utils nvidia-settings \
+        libva-nvidia-driver egl-wayland
+
+    # DRM kernel mode setting (required for Hyprland)
+    sudo mkdir -p /etc/modprobe.d
+    printf 'options nvidia-drm modeset=1\noptions nvidia NVreg_PreserveVideoMemoryAllocations=1\n' \
+        | sudo tee /etc/modprobe.d/nvidia.conf > /dev/null
+
+    # Load nvidia modules early in initramfs
+    sudo sed -i 's/^MODULES=(\(.*\))/MODULES=(nvidia nvidia_modeset nvidia_uvm nvidia_drm \1)/' \
+        /etc/mkinitcpio.conf
+    sudo mkinitcpio -P linux
+
+    # Suspend/resume support
+    sudo systemctl enable nvidia-suspend nvidia-hibernate nvidia-resume 2>/dev/null || true
+
+    ok "NVIDIA drivers installed — reboot after this script finishes"
+}
+
+detect_and_setup_gpu() {
+    step "Detecting GPU"
+    sudo pacman -S --needed --noconfirm pciutils &>/dev/null
+    if lspci | grep -qi nvidia; then
+        info "NVIDIA GPU found"
+        setup_nvidia
+    else
+        ok "Non-NVIDIA GPU — no extra driver setup needed"
+    fi
+}
+
 # ── Config files ───────────────────────────────────────────────────────────────
 deploy_configs() {
     step "Deploying configuration files"
@@ -369,6 +404,7 @@ main() {
     check_requirements
     install_yay
     install_packages
+    detect_and_setup_gpu
     deploy_configs
     setup_lazyvim
     setup_wallpaper
